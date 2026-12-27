@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
@@ -32,6 +33,7 @@ function CustomerProfilePage() {
 
   const [toDate, setToDate] = useState("");
 
+  const paymentLock = useRef(false);
   const amountRef = useRef(null);
   const noteRef = useRef(null);
   const paymentModeRef = useRef(null);
@@ -42,7 +44,7 @@ function CustomerProfilePage() {
     return (
       <div className="print-area">
         <MainLayout>
-          <h2>Loading...</h2>
+          <PageLoader label="Loading customer details..." variant="dashboard" />
         </MainLayout>
       </div>
     );
@@ -85,6 +87,7 @@ function CustomerProfilePage() {
   });
 
   const handleReceivePayment = async () => {
+    if (paymentLock.current) return;
     const paymentAmount = Number(amount);
 
     if (!paymentAmount || paymentAmount <= 0) {
@@ -97,6 +100,7 @@ function CustomerProfilePage() {
       return;
     }
 
+    paymentLock.current = true;
     try {
       await submitPayment({
         customerId: customer._id,
@@ -116,6 +120,8 @@ function CustomerProfilePage() {
       await refreshProfile();
     } catch (error) {
       alert(error.response?.data?.message || "Payment Failed");
+    } finally {
+      paymentLock.current = false;
     }
   };
 
@@ -247,7 +253,7 @@ function CustomerProfilePage() {
 
           <Button
             variant="success"
-            disabled={paymentLoading}
+            loading={paymentLoading}
             onClick={handleReceivePayment}
           >
             {paymentLoading ? "Receiving..." : "Receive Payment"}

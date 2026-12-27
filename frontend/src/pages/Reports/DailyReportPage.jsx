@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import MainLayout from "../../components/layout/MainLayout";
 import StatCard from "../../components/ui/StatCard";
 
@@ -6,16 +7,19 @@ import PageHeader from "../../components/ui/PageHeader";
 import "./DailyReportPage.css";
 
 function DailyReportPage() {
-  const { loading, dashboard } = useDashboard();
+  const { loading, dashboard, error, refresh } = useDashboard();
 
   if (loading) {
     return (
       <MainLayout>
-        <h2>Loading...</h2>
+        <PageLoader label="Loading daily report..." variant="dashboard" />
       </MainLayout>
     );
   }
 
+  if (error || !dashboard) {
+    return <MainLayout><p role="alert">{error || "Unable to load report."}</p><button type="button" onClick={refresh}>Retry report</button></MainLayout>;
+  }
   const summary = dashboard.summary;
 
   return (

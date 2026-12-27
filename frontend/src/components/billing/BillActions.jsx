@@ -13,7 +13,8 @@ function BillActions({
       <div className="action-buttons">
         <Button
           variant="warning"
-          disabled={items.length === 0 || holdingBill}
+          loading={holdingBill}
+          disabled={items.length === 0 || holdingBill || savingBill}
           onClick={handleHoldBill}
         >
           {holdingBill ? "Holding..." : "Hold Bill"}
@@ -21,7 +22,8 @@ function BillActions({
 
         <Button
           variant="primary"
-          disabled={items.length === 0 || savingBill}
+          loading={savingBill}
+          disabled={items.length === 0 || savingBill || holdingBill}
           onClick={handleSave}
         >
           {savingBill ? "Creating..." : "Create Bill"}

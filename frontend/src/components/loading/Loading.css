@@ -1,0 +1,44 @@
+/* All colors, spacing and radius come from the ERP's existing theme. */
+.ame-server-loader {
+  position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center;
+  padding: var(--space-lg); background: var(--bg-page); color: var(--text-main);
+  animation: ame-reveal .2s ease-out;
+}
+.ame-loader-panel { width: min(100%, 420px); text-align: center; display: grid; justify-items: center; gap: var(--space-md); }
+.ame-loader-panel h1 { font-size: clamp(23px, 4vw, 30px); }
+.ame-orbit { width: 144px; height: 144px; position: relative; display: grid; place-items: center; isolation: isolate; }
+.ame-orbit::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--primary); opacity: .09; filter: blur(18px); animation: ame-pulse 2s ease-in-out infinite; }
+.ame-orbit-ring, .ame-orbit-track { position: absolute; inset: 4px; border-radius: 50%; border: 1px solid var(--border); }
+.ame-orbit-track { inset: 4px; border: 3px solid transparent; border-top-color: var(--primary); border-right-color: var(--primary); animation: ame-spin 1.8s linear infinite; }
+.ame-orbit-track::after { content: ""; position: absolute; right: 10px; top: 10px; width: 8px; height: 8px; background: var(--primary); border-radius: 50%; }
+.ame-orbit-logo { position: relative; width: 86px; height: 86px; display: grid; place-items: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); font-size: 25px; font-weight: 750; letter-spacing: .08em; color: var(--primary); }
+.ame-loader-heading { color: var(--text-secondary); font-weight: 600; }
+.ame-loader-caption { color: var(--text-muted); font-size: .87rem; line-height: 1.5; }
+.ame-loader-progress, .ame-network-bar { height: 4px; overflow: hidden; background: var(--border); }
+.ame-loader-progress { width: min(230px, 80%); border-radius: var(--radius-sm); }
+.ame-loader-progress span, .ame-network-bar span { display: block; width: 40%; height: 100%; background: var(--primary); border-radius: var(--radius-sm); animation: ame-sweep 1.45s ease-in-out infinite; }
+.ame-network-bar { position: fixed; inset: 0 0 auto; z-index: 9998; height: 3px; pointer-events: none; }
+.ame-page-loader { display: grid; gap: var(--space-md); width: 100%; animation: ame-reveal .18s ease-out; }
+.ame-page-loader-label { display: flex; align-items: center; gap: var(--space-xs); color: var(--text-secondary); font-weight: 600; }
+.ame-inline-spinner { display: inline-block; width: 1em; height: 1em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: ame-spin .7s linear infinite; flex-shrink: 0; vertical-align: middle; margin-right: .35em; }
+.ame-skeleton-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px,100%),1fr)); gap: var(--space-md); margin-bottom: var(--space-md); }
+.ame-skeleton-card, .ame-skeleton-table { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-md); }
+.ame-skeleton-card { display: grid; gap: var(--space-sm); }
+.ame-skeleton-card span, .ame-skeleton-row span { display: block; height: 12px; border-radius: var(--radius-sm); background: linear-gradient(90deg,var(--border) 20%,var(--bg-page) 50%,var(--border) 80%); background-size: 220% 100%; animation: ame-shimmer 1.6s linear infinite; }
+.ame-skeleton-card span:first-child { width: 45%; }
+.ame-skeleton-card span:last-child { width: 65%; height: 25px; }
+.ame-skeleton-row { display: grid; grid-template-columns: 2fr 1fr .7fr; gap: var(--space-md); padding: var(--space-md) 0; }
+.ame-skeleton-row + .ame-skeleton-row { border-top: 1px solid var(--border); }
+.ame-connection-notice { position: fixed; right: var(--space-md); bottom: var(--space-lg); z-index: 9999; width: min(390px,calc(100% - 2 * var(--space-md))); padding: var(--space-md); background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-card); display: grid; gap: var(--space-xs); }
+.ame-connection-notice p { color: var(--text-secondary); font-size: .9rem; }
+.ame-connection-notice > div { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.ame-connection-notice button { cursor: pointer; font: inherit; padding: var(--space-xs) var(--space-sm); color: var(--primary); background: var(--bg-page); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+@keyframes ame-spin { to { transform: rotate(360deg); } }
+@keyframes ame-sweep { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+@keyframes ame-shimmer { from { background-position: 200% 0; } to { background-position: -20% 0; } }
+@keyframes ame-pulse { 50% { opacity: .18; transform: scale(1.08); } }
+@keyframes ame-reveal { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ame-server-loader, .ame-page-loader, .ame-orbit-track, .ame-orbit::before, .ame-inline-spinner, .ame-loader-progress span, .ame-network-bar span, .ame-skeleton-card span, .ame-skeleton-row span { animation: none; }
+}
+@media print { .ame-server-loader,.ame-network-bar,.ame-connection-notice,.ame-page-loader { display: none !important; } }

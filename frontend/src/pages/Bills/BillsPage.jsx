@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -21,7 +22,7 @@ function BillsPage() {
   if (loading) {
     return (
       <MainLayout>
-        <h2>Loading...</h2>
+        <PageLoader label="Loading invoices..." variant="table" />
       </MainLayout>
     );
   }

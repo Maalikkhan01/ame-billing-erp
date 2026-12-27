@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useEffect, useState } from "react";
 
 import {
@@ -17,11 +18,16 @@ function SecurityPage() {
   const [logs, setLogs] = useState([]);
   const [history, setHistory] = useState([]);
 
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+
   useEffect(() => {
     loadData();
   }, []);
 
   const loadData = async () => {
+    setLoading(true);
+    setLoadError("");
     try {
       const logsData = await getActivityLogs();
 
@@ -31,9 +37,12 @@ function SecurityPage() {
 
       setHistory(historyData.logs || []);
     } catch (error) {
-      console.error(error);
-    }
+      setLoadError(error.response?.data?.message || error.message || "Unable to load security information.");
+    } finally { setLoading(false); }
   };
+
+  if (loading) return <MainLayout><PageLoader label="Loading security information..." /></MainLayout>;
+  if (loadError) return <MainLayout><p role="alert">{loadError}</p><button type="button" onClick={loadData}>Retry</button></MainLayout>;
 
   return (
     <MainLayout>

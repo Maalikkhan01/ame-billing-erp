@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState } from "react";
 import MainLayout from "../../components/layout/MainLayout";
 import "./HoldBillsPage.css";
@@ -23,7 +24,7 @@ function HoldBillsPage() {
   if (loading) {
     return (
       <MainLayout>
-        <h2>Loading...</h2>
+        <PageLoader label="Loading hold bills..." variant="table" />
       </MainLayout>
     );
   }

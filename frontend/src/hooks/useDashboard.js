@@ -18,6 +18,8 @@ function useDashboard() {
 
   const fetchDashboard =
     async () => {
+      setLoading(true);
+      setError("");
       try {
         const data =
           await getDashboard();

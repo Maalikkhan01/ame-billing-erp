@@ -1,4 +1,5 @@
 import "./Button.css";
+import "../loading/Loading.css";
 
 function Button({
   children,
@@ -18,11 +19,12 @@ function Button({
         ? {
             type,
             disabled: disabled || loading,
+            "aria-busy": loading || undefined,
           }
         : {})}
       {...props}
     >
-      {loading ? "Loading..." : children}
+      {loading && <span className="ame-inline-spinner" aria-hidden="true" />}{loading ? (typeof children === "string" && children.endsWith("...") ? children : "Loading...") : children}
     </Component>
   );
 }

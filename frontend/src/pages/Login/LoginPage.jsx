@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { loginUser } from "../../services/authService";
@@ -14,8 +14,12 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const loginLock = useRef(false);
+
   const handleLogin = async (e) => {
     e.preventDefault();
+    if (loginLock.current) return;
+    loginLock.current = true;
 
     setLoading(true);
 
@@ -31,6 +35,7 @@ function LoginPage() {
     } catch (error) {
       alert(error.response?.data?.message || "Login Failed");
     } finally {
+      loginLock.current = false;
       setLoading(false);
     }
   };
@@ -65,7 +70,7 @@ function LoginPage() {
             />
           </div>
 
-          <Button type="submit" disabled={loading} className="login-submit-btn">
+          <Button type="submit" loading={loading} className="login-submit-btn">
             {loading ? "Logging In..." : "Login"}
           </Button>
         </form>

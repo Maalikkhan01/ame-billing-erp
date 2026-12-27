@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -22,7 +23,7 @@ function DueReportPage() {
   if (loading) {
     return (
       <MainLayout>
-        <h2>Loading...</h2>
+        <PageLoader label="Loading due report..." variant="dashboard" />
       </MainLayout>
     );
   }

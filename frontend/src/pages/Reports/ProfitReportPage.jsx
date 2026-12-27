@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState } from "react";
 
 import MainLayout from "../../components/layout/MainLayout";
@@ -230,9 +231,7 @@ function ProfitReportPage() {
 
         {loading && !report && (
           <Card>
-            <div className="profit-report-loading">
-              Loading profit report...
-            </div>
+            <PageLoader label="Loading profit report..." variant="dashboard" />
           </Card>
         )}
 

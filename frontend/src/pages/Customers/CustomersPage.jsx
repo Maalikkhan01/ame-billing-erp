@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -6,7 +7,6 @@ import MainLayout from "../../components/layout/MainLayout";
 import PageHeader from "../../components/ui/PageHeader";
 import Card from "../../components/ui/Card";
 import SearchInput from "../../components/ui/SearchInput";
-import EmptyState from "../../components/ui/EmptyState";
 import TableWrapper from "../../components/ui/TableWrapper";
 import ConfirmModal from "../../components/ui/ConfirmModal";
 import useCustomers from "../../hooks/useCustomers";
@@ -170,7 +170,7 @@ function CustomersPage() {
               />
             }
           >
-            <EmptyState text="Loading customers..." />
+            <PageLoader label="Loading customers..." variant="table" />
           </Card>
         ) : (
           <Card

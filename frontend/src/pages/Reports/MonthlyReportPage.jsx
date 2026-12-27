@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import MainLayout from "../../components/layout/MainLayout";
 
 import useMonthlyReport from "../../hooks/useMonthlyReport";
@@ -10,7 +11,7 @@ function MonthlyReportPage() {
   if (loading) {
     return (
       <MainLayout>
-        <h2>Loading...</h2>
+        <PageLoader label="Loading monthly report..." variant="dashboard" />
       </MainLayout>
     );
   }

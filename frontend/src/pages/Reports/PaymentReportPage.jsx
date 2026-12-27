@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState } from "react";
 
 import MainLayout from "../../components/layout/MainLayout";
@@ -50,6 +51,8 @@ function PaymentReportPage() {
             {loading ? "Loading..." : "Load Payments"}
           </button>
         </div>
+
+        {loading && <PageLoader label="Loading payments..." variant="dashboard" />}
 
         {error && <div className="payment-report-error">{error}</div>}
 

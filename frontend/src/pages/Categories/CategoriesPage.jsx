@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useMemo, useState } from "react";
 
 import MainLayout from "../../components/layout/MainLayout";
@@ -129,7 +130,7 @@ function CategoriesPage() {
           />
         </div>
         {loading ? (
-          <EmptyState text="Loading categories..." />
+          <PageLoader label="Loading categories..." variant="table" />
         ) : categories.length === 0 ? (
           <EmptyState text="No Categories Found" />
         ) : (

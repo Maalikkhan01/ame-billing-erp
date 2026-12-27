@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { Link } from "react-router-dom";
 
 import MainLayout from "../../components/layout/MainLayout";
@@ -26,7 +27,7 @@ function DashboardPage() {
   if (loading) {
     return (
       <MainLayout>
-        <h2>Loading...</h2>
+        <PageLoader label="Loading dashboard..." variant="dashboard" />
       </MainLayout>
     );
   }

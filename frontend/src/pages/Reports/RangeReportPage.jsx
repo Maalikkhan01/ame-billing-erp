@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState } from "react";
 
 import MainLayout from "../../components/layout/MainLayout";
@@ -48,10 +49,10 @@ function RangeReportPage() {
               onChange={(e) => setToDate(e.target.value)}
             />
 
-            <Button onClick={handleSearch}>Search</Button>
+            <Button onClick={handleSearch} loading={loading}>Search</Button>
           </div>
         </Card>
-        {loading && <h3>Loading...</h3>}
+        {loading && <PageLoader label="Generating report..." variant="dashboard" />}
 
         {report && (
           <div className="range-summary-grid">

@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState, useRef } from "react";
 
 import MainLayout from "../../components/layout/MainLayout";
@@ -591,7 +592,7 @@ function ProductsPage() {
       </div>
       {loading ? (
         <Card title="Products">
-          <EmptyState text="Loading products..." />
+          <PageLoader label="Loading products..." variant="table" />
         </Card>
       ) : products.length === 0 ? (
         <Card title="Products">

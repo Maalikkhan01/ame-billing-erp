@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useEffect, useState } from "react";
 
 import MainLayout from "../../components/layout/MainLayout";
@@ -29,14 +30,22 @@ function SettingsPage() {
     confirmPassword: "",
   });
 
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+
   useEffect(() => {
     loadProfile();
   }, []);
 
   const loadProfile = async () => {
-    const data = await getProfile();
-
-    setProfile(data.user);
+    setLoading(true);
+    setLoadError("");
+    try {
+      const data = await getProfile();
+      setProfile(data.user);
+    } catch (error) {
+      setLoadError(error.response?.data?.message || error.message || "Unable to load settings.");
+    } finally { setLoading(false); }
   };
 
   const handleProfileUpdate = async (e) => {
@@ -70,6 +79,9 @@ function SettingsPage() {
       confirmPassword: "",
     });
   };
+
+  if (loading) return <MainLayout><PageLoader label="Loading settings..." /></MainLayout>;
+  if (loadError) return <MainLayout><p role="alert">{loadError}</p><button type="button" onClick={loadProfile}>Retry</button></MainLayout>;
 
   return (
     <MainLayout>

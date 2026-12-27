@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -44,7 +45,7 @@ function ProductProfilePage() {
   });
 
   if (loading) {
-    return <MainLayout>Loading...</MainLayout>;
+    return <MainLayout><PageLoader label="Loading product details..." variant="table" /></MainLayout>;
   }
 
   if (!product) {

@@ -1,3 +1,4 @@
+import PageLoader from "../../components/loading/PageLoader";
 import { useState, useRef, useEffect } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 
@@ -95,7 +96,7 @@ function InvoicePage() {
   if (loading) {
     return (
       <MainLayout>
-        <div className="invoice-loading">Loading...</div>
+        <PageLoader label="Loading invoice..." variant="table" />
       </MainLayout>
     );
   }

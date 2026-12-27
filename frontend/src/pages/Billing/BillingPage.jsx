@@ -53,6 +53,7 @@ function BillingPage() {
   const [items, setItems] = useState([]);
   const [holdBillId, setHoldBillId] = useState(null);
   const [savingBill, setSavingBill] = useState(false);
+  const billActionLock = useRef(false);
   const [confirmBillModalOpen, setConfirmBillModalOpen] = useState(false);
 
   const [printSizeModalOpen, setPrintSizeModalOpen] = useState(false);
@@ -256,7 +257,7 @@ function BillingPage() {
 
   // Hold Bill Create / Update
   async function handleHoldBill() {
-    if (holdingBill) return;
+    if (billActionLock.current) return;
 
     if (!customerId) {
       alert("Select Customer");
@@ -268,6 +269,7 @@ function BillingPage() {
       return;
     }
 
+    billActionLock.current = true;
     setHoldingBill(true);
 
     try {
@@ -305,6 +307,7 @@ function BillingPage() {
 
       alert(error?.response?.data?.message || "Failed To Hold Bill");
     } finally {
+      billActionLock.current = false;
       setHoldingBill(false);
     }
   }
@@ -330,7 +333,7 @@ function BillingPage() {
     0,
   );
   function handleSave() {
-    if (savingBill) return;
+    if (billActionLock.current) return;
 
     if (!customerId) {
       alert("Select Customer");
@@ -346,10 +349,11 @@ function BillingPage() {
   }
 
   async function confirmAndCreateBill() {
-    if (savingBill) return;
+    if (billActionLock.current) return;
 
     setConfirmBillModalOpen(false);
 
+    billActionLock.current = true;
     setSavingBill(true);
 
     try {
@@ -397,6 +401,7 @@ function BillingPage() {
 
       alert(error?.response?.data?.message || "Failed to create bill");
     } finally {
+      billActionLock.current = false;
       setSavingBill(false);
     }
   }
@@ -517,7 +522,7 @@ function BillingPage() {
             No
           </Button>
 
-          <Button onClick={confirmAndCreateBill} disabled={savingBill}>
+          <Button onClick={confirmAndCreateBill} loading={savingBill}>
             {savingBill ? "Creating..." : "Yes, Create Bill"}
           </Button>
         </div>
