@@ -191,7 +191,7 @@ function CustomersPage() {
               />
             }
           >
-            <TableWrapper>
+            <TableWrapper mobileLayout="customer" mobileDetails={["Address"]}>
               <table className="customer-table">
                 <thead>
                   <tr>

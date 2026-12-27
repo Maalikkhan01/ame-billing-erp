@@ -5,7 +5,7 @@ import "./CategoryTable.css";
 
 function CategoryTable({ categories, onEdit, onDelete, loading }) {
   return (
-    <TableWrapper>
+    <TableWrapper mobilePrimary="Category" mobileLayout="category" mobileDetails={["#", "Description", "Sort Order"]}>
       <table className="category-table">
         <thead>
           <tr>

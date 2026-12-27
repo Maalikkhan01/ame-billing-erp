@@ -16,7 +16,7 @@ function MainLayout({ children }) {
     location.pathname.endsWith("/preview");
   const hideBottomNav = location.pathname.startsWith("/invoice") || isDraftPreview;
   return (
-    <div className={`main-layout${isDraftPreview ? " ame-draft-layout" : ""}`}>
+    <div className={`main-layout${hideBottomNav ? " ame-document-layout" : ""}${isDraftPreview ? " ame-draft-layout" : ""}`}>
       <Sidebar
         mobileOpen={mobileOpen}
         closeSidebar={() => setMobileOpen(false)}
@@ -27,7 +27,7 @@ function MainLayout({ children }) {
       )}
 
       <div className="layout-content">
-        <Header openSidebar={() => setMobileOpen(true)} />
+        <Header openSidebar={() => setMobileOpen((open) => !open)} mobileOpen={mobileOpen} />
 
         <div className="page-content">{children}</div>
       </div>

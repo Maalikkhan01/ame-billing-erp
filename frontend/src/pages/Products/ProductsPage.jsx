@@ -600,7 +600,7 @@ function ProductsPage() {
         </Card>
       ) : (
         <Card title="Products">
-          <TableWrapper>
+          <TableWrapper mobileLayout="product" mobileDetails={["Category", "Brand", "Measurement", "Total Units", "Base Unit"]}>
             <table className="product-table">
               <thead>
                 <tr>

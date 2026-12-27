@@ -22,6 +22,14 @@
 
   --border: #e2e8f0;
 
+  /* Compatibility aliases used by existing UI components */
+  --text-primary: var(--text-main);
+  --border-color: var(--border);
+  --surface: var(--bg-card);
+  --surface-hover: var(--bg-page);
+  --surface-secondary: var(--bg-page);
+  --success-color: var(--success);
+
   /* RADIUS */
 
   --radius-sm: 8px;

@@ -57,7 +57,7 @@ function BillsPage() {
         {bills.length === 0 ? (
           <EmptyState text="No Bills Found" />
         ) : (
-          <TableWrapper>
+          <TableWrapper mobileLayout="bill" mobileDetails={["Mobile", "Date"]}>
             <table className="bills-table">
               <thead>
                 <tr>

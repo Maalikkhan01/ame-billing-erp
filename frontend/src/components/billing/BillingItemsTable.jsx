@@ -1,3 +1,4 @@
+import { FiTrash2 } from "react-icons/fi";
 import Card from "../ui/Card";
 import TableWrapper from "../ui/TableWrapper";
 import EmptyState from "../ui/EmptyState";
@@ -9,7 +10,7 @@ function BillingItemsTable({ items, setItems, removeItem }) {
       {items.length === 0 ? (
         <EmptyState text="No items added yet" />
       ) : (
-        <TableWrapper>
+        <TableWrapper mobileLayout="billing">
           <table className="billing-table">
             <thead>
               <tr>
@@ -35,6 +36,7 @@ function BillingItemsTable({ items, setItems, removeItem }) {
                       min="0.001"
                       step="0.001"
                       className="qty-input"
+                      aria-label={`Quantity for ${item.productName} (${item.unitType})`}
                       value={item.qty}
                       onChange={(e) => {
                         const newQty = Number(e.target.value);
@@ -64,6 +66,7 @@ function BillingItemsTable({ items, setItems, removeItem }) {
                       min="0.01"
                       step="0.01"
                       className="rate-input"
+                      aria-label={`Rate for ${item.productName} (${item.unitType})`}
                       value={item.rate}
                       onChange={(e) => {
                         const newRate = Number(e.target.value);
@@ -96,9 +99,12 @@ function BillingItemsTable({ items, setItems, removeItem }) {
                     <Button
                       variant="danger"
                       size="sm"
+                      className="ame-billing-remove"
+                      aria-label={`Remove ${item.productName} (${item.unitType})`}
                       onClick={() => removeItem(item.productId, item.unitType)}
                     >
-                      Remove
+                      <span className="ame-remove-text">Remove</span>
+                      <FiTrash2 className="ame-remove-icon" aria-hidden="true" />
                     </Button>
                   </td>
                 </tr>
