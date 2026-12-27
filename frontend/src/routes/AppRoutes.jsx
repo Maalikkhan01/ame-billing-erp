@@ -11,6 +11,7 @@ import InvoicePage from "../pages/Invoice/InvoicePage";
 import DueReportPage from "../pages/DueReport/DueReportPage";
 import BillsPage from "../pages/Bills/BillsPage";
 import HoldBillsPage from "../pages/HoldBills/HoldBillsPage";
+import DraftInvoicePage from "../pages/DraftInvoice/DraftInvoicePage";
 import CategoriesPage from "../pages/Categories/CategoriesPage";
 import DailyReportPage from "../pages/Reports/DailyReportPage";
 import ProtectedRoute from "./ProtectedRoute";
@@ -95,6 +96,15 @@ function AppRoutes() {
           element={
             <ProtectedRoute>
               <HoldBillsPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/hold-bills/:id/preview"
+          element={
+            <ProtectedRoute>
+              <DraftInvoicePage />
             </ProtectedRoute>
           }
         />

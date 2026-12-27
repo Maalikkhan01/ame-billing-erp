@@ -85,6 +85,14 @@ function HoldBillsPage() {
                         </Button>
 
                         <Button
+                          variant="primary"
+                          size="sm"
+                          onClick={() => navigate(`/hold-bills/${bill._id}/preview`)}
+                        >
+                          Preview &amp; Print
+                        </Button>
+
+                        <Button
                           variant="danger"
                           size="sm"
                           onClick={() => setDeleteBillId(bill._id)}

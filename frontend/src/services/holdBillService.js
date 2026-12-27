@@ -23,3 +23,9 @@ export const updateHoldBill = async (holdBillId, payload) => {
 
   return response.data;
 };
+
+// Read a saved hold bill without creating or modifying a sale.
+export const getHoldBillById = async (id, signal) => {
+  const response = await api.get(`/hold-bills/${encodeURIComponent(id)}`, { signal });
+  return response.data;
+};

@@ -1,3 +1,7 @@
+.hold-table .action-group {
+  flex-wrap: wrap;
+}
+
 .action-group {
   display: flex;
   gap: 8px;

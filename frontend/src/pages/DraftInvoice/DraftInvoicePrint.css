@@ -1,0 +1,27 @@
+/* Scoped to the draft: existing final invoice styles and layout stay untouched. */
+.ame-draft-document .ame-draft-label {
+  border: 1px solid #000;
+  padding: 3px;
+  margin: 0 0 5px !important;
+  text-align: center;
+  font-weight: 700;
+}
+.ame-draft-document .ame-draft-reference { overflow-wrap: anywhere; }
+.ame-draft-document .invoice-page { display: flex; flex-direction: column; }
+.ame-draft-document .invoice-page-a5 { height: 210mm; max-height: 210mm; }
+.ame-draft-document .invoice-table-wrapper { flex: 1; min-height: 0; overflow: hidden; }
+.ame-draft-document .ame-draft-totals { flex-shrink: 0; }
+.ame-draft-document .ame-draft-subtotal { display: flex; justify-content: space-between; gap: 4px; font-size: 11px; }
+.ame-draft-document .invoice-page-a6 .ame-draft-subtotal { font-size: 9px; }
+.ame-draft-document .page-footer { flex-shrink: 0; }
+.ame-draft-document .invoice-page { break-after: page; page-break-after: always; }
+.ame-draft-document .invoice-page:last-child { break-after: auto; page-break-after: auto; }
+.ame-draft-document.ame-draft-export .invoice-page { margin: 0 !important; }
+.ame-draft-error-actions { justify-content: center; margin-top: var(--space-md); }
+@media print {
+  .ame-draft-document .invoice-page { overflow: visible; }
+  .ame-draft-document .invoice-table th,
+  .ame-draft-document .invoice-table td { padding: 1px 3px !important; line-height: 1 !important; }
+  .ame-draft-document .invoice-page-a6 .invoice-table th,
+  .ame-draft-document .invoice-page-a6 .invoice-table td { padding: 2px !important; line-height: 1.15 !important; }
+}
