@@ -5,7 +5,7 @@ import "./MobileBottomNav.css";
 
 function MobileBottomNav() {
   return (
-    <div className="mobile-nav">
+    <div className="mobile-nav no-print">
       <NavLink to="/dashboard">
         <FiHome />
       </NavLink>

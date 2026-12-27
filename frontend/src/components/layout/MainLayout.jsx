@@ -11,10 +11,12 @@ function MainLayout({ children }) {
 
   const location = useLocation();
 
-const hideBottomNav =
-  location.pathname.startsWith("/invoice");
+  const isDraftPreview =
+    location.pathname.startsWith("/hold-bills/") &&
+    location.pathname.endsWith("/preview");
+  const hideBottomNav = location.pathname.startsWith("/invoice") || isDraftPreview;
   return (
-    <div className="main-layout">
+    <div className={`main-layout${isDraftPreview ? " ame-draft-layout" : ""}`}>
       <Sidebar
         mobileOpen={mobileOpen}
         closeSidebar={() => setMobileOpen(false)}

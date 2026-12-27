@@ -18,10 +18,52 @@
 .ame-draft-document .invoice-page:last-child { break-after: auto; page-break-after: auto; }
 .ame-draft-document.ame-draft-export .invoice-page { margin: 0 !important; }
 .ame-draft-error-actions { justify-content: center; margin-top: var(--space-md); }
+/* Do not let the scaled preview height stretch or shrink the real paper. */
+@media screen {
+  .ame-draft-container .invoice-preview-wrapper {
+    align-items: flex-start;
+    overflow: hidden;
+  }
+  .ame-draft-container .invoice-preview-wrapper > .ame-draft-document {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    height: auto;
+    transform-origin: top center;
+  }
+  @media (max-width: 768px) {
+    .ame-draft-layout .page-content { padding-bottom: 16px; }
+  }
+}
 @media print {
-  .ame-draft-document .invoice-page { overflow: visible; }
-  .ame-draft-document .invoice-table th,
-  .ame-draft-document .invoice-table td { padding: 1px 3px !important; line-height: 1 !important; }
-  .ame-draft-document .invoice-page-a6 .invoice-table th,
-  .ame-draft-document .invoice-page-a6 .invoice-table td { padding: 2px !important; line-height: 1.15 !important; }
+  /* The draft gets the same print-only page treatment as a normal invoice. */
+  .ame-draft-layout,
+  .ame-draft-layout .layout-content,
+  .ame-draft-layout .page-content {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .ame-draft-layout .mobile-nav,
+  .ame-draft-layout .app-header,
+  .ame-draft-layout .sidebar,
+  .ame-draft-layout .sidebar-overlay,
+  .ame-draft-layout .invoice-toolbar,
+  .ame-draft-layout .invoice-print-size-overlay { display: none !important; }
+  .ame-draft-container .invoice-preview-wrapper {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .ame-draft-container .ame-draft-document {
+    transform: none !important;
+    height: auto !important;
+  }
+  .ame-draft-document .invoice-page {
+    margin: 0 !important;
+    overflow: visible;
+  }
 }

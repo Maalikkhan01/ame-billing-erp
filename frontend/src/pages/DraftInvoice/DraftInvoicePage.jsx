@@ -7,6 +7,7 @@ import InvoicePrintSizeModal from "../../components/billing/InvoicePrintSizeModa
 import useHoldBill from "../../hooks/useHoldBill";
 import { downloadPdf } from "../../utils/pdf";
 import { buildDraftPages } from "../../utils/draftInvoice";
+import { getDraftPreviewDimensions } from "../../utils/draftPreviewFit";
 import { getInvoicePrintRecommendation, INVOICE_PRINT_SIZES } from "../../utils/invoicePrintSize";
 import "../Invoice/InvoicePrint.css";
 import "./DraftInvoicePrint.css";
@@ -37,6 +38,7 @@ function DraftDocument({ draft, holdBill }) {
   const outputLock = useRef(false);
   const previewRef = useRef(null);
   const documentRef = useRef(null);
+  const printStyleRef = useRef(null);
 
   const isA6 = size === INVOICE_PRINT_SIZES.A6;
   const pages = buildDraftPages(draft.items, size);
@@ -47,27 +49,51 @@ function DraftDocument({ draft, holdBill }) {
     const preview = previewRef.current;
     const doc = documentRef.current;
     if (!preview || !doc) return;
-    const scale = () => {
-      const ratio = Math.min(1, preview.clientWidth / doc.offsetWidth);
-      doc.style.transform = `scale(${ratio})`;
-      preview.style.height = `${doc.offsetHeight * ratio}px`;
+
+    // Measure the full paper, like the existing InvoicePage. Never observe the
+    // scaled document itself: flex stretch + repeated height updates can shrink it.
+    let lastWidth = -1;
+    const updateInvoiceScale = (force = false) => {
+      if (window.matchMedia("print").matches) return;
+      const width = preview.clientWidth;
+      if (!force && width === lastWidth) return;
+      const dimensions = getDraftPreviewDimensions(
+        width, doc.offsetWidth, Math.max(doc.offsetHeight, doc.scrollHeight),
+      );
+      if (!dimensions) return;
+      lastWidth = width;
+      doc.style.transform = `scale(${dimensions.scale})`;
+      preview.style.height = `${dimensions.height}px`;
     };
-    scale();
-    const observer = new ResizeObserver(scale);
-    observer.observe(doc);
-    window.addEventListener("resize", scale);
+    updateInvoiceScale(true);
+    const onResize = () => updateInvoiceScale();
+    const afterPrint = () => updateInvoiceScale(true);
+    // Watch wrapper width only. Its height changes do not trigger a new scale.
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(onResize);
+    observer?.observe(preview);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("afterprint", afterPrint);
     return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", scale);
+      observer?.disconnect();
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("afterprint", afterPrint);
+      preview.style.height = "";
+      doc.style.transform = "";
     };
   }, [size]);
 
-  // Also set paper dimensions for browser-native Ctrl+P while this page is mounted.
+  // Keep the same physical paper dimensions as the regular InvoicePage.
+  // Re-append immediately before Print, as the original invoice does.
   useEffect(() => {
     const style = document.createElement("style");
+    style.id = "ame-draft-print-page-size";
     style.textContent = `@media print { @page { size: ${isA6 ? "105mm 148mm" : "148mm 210mm"}; margin: 0; } }`;
     document.head.appendChild(style);
-    return () => style.remove();
+    printStyleRef.current = style;
+    return () => {
+      style.remove();
+      printStyleRef.current = null;
+    };
   }, [isA6]);
 
   const openOutput = (nextAction) => {
@@ -92,6 +118,8 @@ function DraftDocument({ draft, holdBill }) {
           : "Some details do not fit the A5 page. Please review the item names before printing.");
       }
       if (action === "print") {
+        // Put the selected size last in the cascade, like the working final invoice.
+        if (printStyleRef.current) document.head.appendChild(printStyleRef.current);
         window.print();
       } else {
         // Export an unscaled copy so mobile screen scaling never shrinks the PDF.
@@ -100,6 +128,7 @@ function DraftDocument({ draft, holdBill }) {
         exportHost.style.cssText = "position:fixed;left:-10000px;top:0;pointer-events:none;";
         const copy = doc.cloneNode(true);
         copy.style.transform = "none";
+        copy.style.height = "auto";
         copy.classList.add("ame-draft-export");
         exportHost.appendChild(copy);
         document.body.appendChild(exportHost);
