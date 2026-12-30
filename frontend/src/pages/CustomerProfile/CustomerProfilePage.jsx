@@ -261,7 +261,7 @@ function CustomerProfilePage() {
         </div>
       </Card>
       <Card title="Invoice History" className="no-print">
-        <TableWrapper mobileDetails={["Date", "Paid"]}>
+        <TableWrapper>
           <table className="invoice-table">
             <thead>
               <tr>
@@ -397,7 +397,7 @@ function CustomerProfilePage() {
           </p>
         </div>
 
-        <TableWrapper mobileLayout="metrics" mobileDetails={["Remark", "Mode"]}>
+        <TableWrapper>
           <table className="ledger-table">
             <thead>
               <tr>

@@ -73,7 +73,7 @@ function PaymentReportPage() {
             </div>
 
             <Card title="Received Payments">
-              <TableWrapper mobilePrimary="Customer" mobileLayout="metrics" mobileDetails={["Mobile", "Note"]}>
+              <TableWrapper>
                 <table className="app-table">
                   <thead>
                     <tr>

@@ -271,7 +271,7 @@ function ProfitReportPage() {
             </div>
 
             <Card title="Product-wise Profit">
-              <TableWrapper mobileLayout="metrics" mobileDetails={["Cost", "Margin"]}>
+              <TableWrapper>
                 <table className="app-table">
                   <thead>
                     <tr>
@@ -318,7 +318,7 @@ function ProfitReportPage() {
             </Card>
 
             <Card title="Customer-wise Profit">
-              <TableWrapper mobileLayout="metrics" mobileDetails={["Cost", "Margin"]}>
+              <TableWrapper>
                 <table className="app-table">
                   <thead>
                     <tr>

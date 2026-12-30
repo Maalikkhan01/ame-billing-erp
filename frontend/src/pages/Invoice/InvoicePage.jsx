@@ -8,7 +8,6 @@ import useInvoice from "../../hooks/useInvoice";
 import Button from "../../components/ui/Button";
 
 import { downloadPdf } from "../../utils/pdf";
-import { observeInvoicePreview } from "../../utils/invoicePreviewFit";
 import { sortBillingItems } from "../../utils/billingSort";
 
 import InvoicePrintSizeModal from "../../components/billing/InvoicePrintSizeModal";
@@ -55,8 +54,44 @@ function InvoicePage() {
   const [printAction, setPrintAction] = useState("print");
 
   useEffect(() => {
-    return observeInvoicePreview(invoicePreviewRef.current, invoiceRef.current);
-  }, [selectedPrintSize, invoice?.items?.length, loading]);
+    const updateInvoiceScale = () => {
+      const preview = invoicePreviewRef.current;
+      const invoiceElement = invoiceRef.current;
+
+      if (!preview || !invoiceElement) {
+        return;
+      }
+
+      // Desktop: keep invoice at its original size.
+      if (window.innerWidth > 768) {
+        invoiceElement.style.transform = "scale(1)";
+        preview.style.height = `${invoiceElement.offsetHeight}px`;
+        return;
+      }
+
+      const availableWidth = preview.clientWidth;
+      const invoiceWidth = invoiceElement.scrollWidth;
+
+      if (!availableWidth || !invoiceWidth) {
+        return;
+      }
+
+      const scale = Math.min(1, availableWidth / invoiceWidth);
+
+      invoiceElement.style.transform = `scale(${scale})`;
+
+      // Use the actual transformed height.
+      preview.style.height = `${invoiceElement.scrollHeight * scale}px`;
+    };
+
+    updateInvoiceScale();
+
+    window.addEventListener("resize", updateInvoiceScale);
+
+    return () => {
+      window.removeEventListener("resize", updateInvoiceScale);
+    };
+  }, [selectedPrintSize, invoice?.items?.length]);
 
   if (loading) {
     return (
@@ -226,20 +261,9 @@ function InvoicePage() {
 
           setDownloadingPdf(true);
 
-          let exportHost;
           try {
-            let element = invoiceRef.current;
-            if (element && element.style.transform && element.style.transform !== "scale(1)") {
-              exportHost = document.createElement("div");
-              exportHost.className = "no-print";
-              exportHost.style.cssText = "position:fixed;left:-10000px;top:0;pointer-events:none;";
-              element = element.cloneNode(true);
-              element.style.transform = "none";
-              exportHost.appendChild(element);
-              document.body.appendChild(exportHost);
-            }
             await downloadPdf({
-              element,
+              element: invoiceRef.current,
               filename: `Invoice-${invoice.billNumber}.pdf`,
               paperSize: selectedPrintSize,
             });
@@ -247,7 +271,6 @@ function InvoicePage() {
             console.error(error);
             alert("Failed to generate PDF");
           } finally {
-            exportHost?.remove();
             setDownloadingPdf(false);
           }
         }

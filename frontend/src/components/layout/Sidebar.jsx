@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 function Sidebar({ mobileOpen, closeSidebar }) {
   return (
-    <aside id="ame-sidebar" className={`sidebar ${mobileOpen ? "mobile-open" : ""}`}>
+    <aside className={`sidebar ${mobileOpen ? "mobile-open" : ""}`}>
       <div className="sidebar-header">A M</div>
 
       <nav className="sidebar-menu">

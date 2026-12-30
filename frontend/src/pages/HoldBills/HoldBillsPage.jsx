@@ -48,7 +48,7 @@ function HoldBillsPage() {
         {holdBills.length === 0 ? (
           <EmptyState text="No Hold Bills Found" />
         ) : (
-          <TableWrapper mobilePrimary="Customer" mobileLayout="hold" mobileDetails={["S.No", "Created Date"]}>
+          <TableWrapper>
             <table className="hold-table">
               <thead>
                 <tr>

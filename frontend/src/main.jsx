@@ -7,7 +7,6 @@ import "./styles/utilities.css";
 import "./styles/table.css";
 
 import App from "./App";
-import "./styles/responsive.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

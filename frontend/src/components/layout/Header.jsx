@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 
 import "./Header.css";
 
-function Header({ openSidebar, mobileOpen }) {
+function Header({ openSidebar }) {
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -13,7 +13,7 @@ function Header({ openSidebar, mobileOpen }) {
   return (
     <header className="app-header no-print">
       <div className="header-left">
-        <button type="button" className="menu-btn" onClick={openSidebar} aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="ame-sidebar">
+        <button className="menu-btn" onClick={openSidebar}>
           ☰
         </button>
         <span className="owner-badge">OWNER</span>

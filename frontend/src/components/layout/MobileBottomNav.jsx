@@ -5,32 +5,27 @@ import "./MobileBottomNav.css";
 
 function MobileBottomNav() {
   return (
-    <nav className="mobile-nav no-print" aria-label="Quick navigation">
+    <div className="mobile-nav no-print">
       <NavLink to="/dashboard">
-        <FiHome aria-hidden="true" />
-        <span>Home</span>
+        <FiHome />
       </NavLink>
 
       <NavLink to="/billing">
-        <FiFileText aria-hidden="true" />
-        <span>Billing</span>
+        <FiFileText />
       </NavLink>
 
       <NavLink to="/products">
-        <FiBox aria-hidden="true" />
-        <span>Products</span>
+        <FiBox />
       </NavLink>
 
       <NavLink to="/customers">
-        <FiUsers aria-hidden="true" />
-        <span>Customers</span>
+        <FiUsers />
       </NavLink>
 
       <NavLink to="/due-report">
-        <FiMenu aria-hidden="true" />
-        <span>Due</span>
+        <FiMenu />
       </NavLink>
-    </nav>
+    </div>
   );
 }
 

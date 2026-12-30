@@ -106,7 +106,7 @@ function DashboardPage() {
           {dashboard?.recentBills?.length === 0 ? (
             <EmptyState text="No Recent Bills" />
           ) : (
-            <TableWrapper mobileDetails={["Paid", "Date"]}>
+            <TableWrapper>
               <table className="app-table">
                 <thead>
                   <tr>
