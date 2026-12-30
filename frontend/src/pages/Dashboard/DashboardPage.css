@@ -134,3 +134,31 @@
     min-height: 80px;
   }
 }
+
+/* Short product-report tables use their own content width on phones. */
+@media screen and (max-width: 768px) {
+  .dashboard-report-grid .app-card {
+    min-width: 0;
+  }
+
+  .dashboard-report-grid .table-wrapper > .app-table {
+    min-width: 0;
+  }
+
+  .dashboard-report-grid .app-table th,
+  .dashboard-report-grid .app-table td {
+    padding-inline: 8px;
+  }
+
+  .dashboard-report-grid .app-table td:first-child {
+    overflow-wrap: anywhere;
+  }
+
+  .dashboard-report-grid .app-table td:not(:first-child) {
+    white-space: nowrap;
+  }
+
+  .dashboard-payment-mode-card strong {
+    overflow-wrap: anywhere;
+  }
+}

@@ -22,3 +22,30 @@
     grid-template-columns: 1fr;
   }
 }
+/* This report has only two columns; the shared 750px minimum is unnecessary. */
+@media screen and (max-width: 768px) {
+  .range-page .table-wrapper > .app-table {
+    min-width: 0;
+  }
+
+  .range-page .app-table th,
+  .range-page .app-table td {
+    padding-inline: 8px;
+  }
+
+  .range-page .app-table td:first-child {
+    overflow-wrap: anywhere;
+  }
+
+  .range-page .app-table td:last-child {
+    white-space: nowrap;
+  }
+
+  .range-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .range-filter-grid > * {
+    min-width: 0;
+  }
+}

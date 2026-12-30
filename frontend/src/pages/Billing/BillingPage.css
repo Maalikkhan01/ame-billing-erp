@@ -168,3 +168,46 @@
     flex-direction: column;
   }
 }
+
+/* Keep the original billing table and form; avoid unused width on phones. */
+@media screen and (max-width: 768px) {
+  .billing-top-section,
+  .billing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .billing-top-section > *,
+  .billing-grid > * {
+    min-width: 0;
+  }
+
+  .billing-page .billing-subtotal {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .billing-page .summary-total,
+  .billing-page .summary-profit {
+    overflow-wrap: anywhere;
+  }
+
+  .billing-page .table-wrapper > .billing-table {
+    min-width: 0;
+  }
+
+  .billing-page .billing-table th,
+  .billing-page .billing-table td {
+    padding-inline: 8px;
+  }
+
+  .billing-page .billing-table th:first-child,
+  .billing-page .billing-table td:first-child {
+    min-width: 104px;
+    overflow-wrap: anywhere;
+  }
+
+  .billing-page .billing-table th:not(:first-child),
+  .billing-page .billing-table td:not(:first-child) {
+    white-space: nowrap;
+  }
+}
